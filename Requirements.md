@@ -1,65 +1,65 @@
-# Anforderungen PacMan
-## Spielfeld
-*  [x] Es soll ein statisches Spielbrett geben, welches sich nicht verändert.
-*  [x] Es soll an beiden Seiten des Spielbretts einen Tunnel geben, der als Portal zum anderen Tunnel fungieren soll.
-## Spieler
-* [x] Es soll einen beweglichen Spieler geben, der mit Tasteneingaben (Pfeiltasten) zu steuern ist.
-* [x] Der PacMan soll beim Fressen von Items sein Mund auf und zu machen.
-## Gegner
-* [x] soll vier Gegner beinhalten, die sich in Abhängigkeit zum Spieler bewegen und sich farblich voneinander unterscheiden (KI)
-    * [x] Blinky (Rot) = zielt direkt auf die aktuelle PacMan Position
-    * [x] Pinky(Pink) = zielt immer 2 Felder vor PacMan
-    * [x] Inky (Hellblau) = zielt auf zwei Felder vor PacMan (in Bewegungsrichtung), berechnet den Abstand von Blinky zu diesem Punkt und verdoppelt diesen Wert
-    * [x] Clyde (Orange) = wenn PacMan näher als 8 Felder ist, visiert er ihn direkt an, sonst bleibt er in der unteren rechten Ecke
-* [x] Wenn ein Geist den PacMan berührt verliert dieser ein Leben.
-* [x] Die Gespenster sollen jeder einen EIGENEN Itemzähler besitzen, der festlegt wann diese Loslaufen
-    * [x] Blinky: direkt
-    * [x] Pinky: ab 0 Items
-    * [x] Inky: ab 30 Items
-    * [x] Clyde: ab 60 Items
-* [x] Nachdem PacMan ein Leben verloren hat, haben die Gespenster ein gemeinsamer Zähler:
-    * [x] Pinky: ab 7 Items
-    * [x] Inky: ab 17 Items
-    * [x] Clyde: ab 32 Items
-* [x] Ab dem dritten Level starten alle Gespenster direkt nach Spielstart
-* [x] Wenn PacMan 3-4 Sekunden keine Items aufsammelt, dann soll ein Geist auf die Reise geschickt werden
-* [x] Die Augen der Gespenster sollen im „normalen“ Modus in die Laufrichtung des Gespenstes gucken.
-## Spielobjekte
+# Requirements PacMan
+## Playing field
+*  [x] There should be a static board, which does not change.
+*  [x] There shall be a tunnel on both sides of the board, which shall act as a portal to the other tunnel.
+## Player
+* [x] There shall be a movable player, which can be controlled by keystrokes (arrow keys).
+* [x] The PacMan should open and close his mouth when eating items.
+## Opponents
+* [x] should contain four opponents, which move in relation to the player and differ in color (AI)
+    * [x] Blinky (red) = aims directly at the current PacMan position
+    * [x] Pinky (pink) = targets always 2 fields before PacMan
+    * [x] Inky (light blue) = aims at two fields in front of PacMan (in direction of movement), calculates the distance from Blinky to this point and doubles this value
+    * [x] Clyde (Orange) = if PacMan is closer than 8 fields, it targets it directly, otherwise it stays in the lower right corner
+* [x] If a spirit touches the PacMan, it loses a life.
+* [x] The ghosts should each have an OWN item counter, which determines when they start
+    * [x] Blinky: direct
+    * [x] Pinky: from 0 items
+    * [x] Inky: from 30 items
+    * [x] Clyde: from 60 items
+* [x] After PacMan has lost a life, the ghosts have a common counter:
+    * [x] Pinky: from 7 items
+    * [x] Inky: from 17 items
+    * [x] Clyde: from 32 items
+* [x] From the third level on, all ghosts start right after the game starts
+* [x] If PacMan doesn't pick up any items for 3-4 seconds, then a ghost should be sent on its journey
+* [x] The eyes of the ghosts should look in the "normal" mode into the direction of the ghost.
+## Game objects
 #### Items
-* [x] Jeder Weg soll mit Items bestückt sein, die eingesammelt werden können.
-* [x] Durch das Einsammeln eines jeden Item soll der Score sich um 10 Punkte erhöhen
-#### Kraftpille
-* [x] Es sollen 4 statisch im Spiel verteilte Kraftpillen existieren
-* [x] Durch das Einsammeln einer Kraftpille soll der Score sich um 50 Punkte erhöhen
-* [x] Sobald eine Kraftpille eingesammelt wird, sollen die Geister sich für 10 Sekunden blau färben
-* [x] In dieser Zeit soll PacMan die Geister fangen können.
-* [x] Bei einem Gefangene Geist soll sich der Score erhöhen --> Beim ersten um 200, beim zweiten um 400 etc.
-* [x] Sobald ein Geist gefangen wurde, soll dieser zurück ins Gefängnis gehen.
-* [x] Wenn der Geist ins Gefängnis geschickt wird, soll dieser zu zwei Augen werden.
-* [x] Nachdem ein Geist ins Gefängnis geschickt wurde, soll dieser als normaler Geist aus dem Gefängnis zurückkommen.
-* [x] Die letzten drei Sekunden soll der Geist immer weiß aufflackern, um dem PacMan zu signalisieren, dass die Jagtphase bald vorbei ist.
-#### Früchte
-* [x] Zweimal im Spiel sollen Früchte angezeigt werden.
-* [x] Diese sollen immer statisch direkt unter dem Gefängnis liegen.
-* [x] Früchte sollen für 10 Sekunden sichtbar sein.
-* [x] Wenn man eine Frucht eingesammelt hat soll sich der Score erhöhen
-    * [x] 100 Punkte im 1. Level (Kirsche),
-    * [x] 300 Punkte im 2. (Erdbeere),
-    * [x] 500 Punkte im 3. und 4. (Orange),
-    * [x] 700 Punkte im 5 und 6. (Apfel),
-    * [x] 1000 im 7. und 8. (Weintrauben),
-    * [x] 2000 im 9. und 10. (Galaxian Raumschiff),
-    * [x] 3000 im 11 und 12. (Glocke),
-    * [x] immer 5000 Punkte ab dem 13. Level (Schlüssel)
-## Neues Level
-* [x] Nachdem alle Punkte eingesammelt wurden, soll das Level als abgeschlossen gelten
-* [x] Die Geister sollen zurück auf die Startposition gesetzt werden
-* [x] Die Items sollen im Spiel neu verteilt werden.
-* [x] Die Kraftpillen sollen erneut an ihren Plätzen erscheinen.
-* [x] Im neuen Level sollen nun ggf. andere Früchte angezeigt werden.
-## Allgemeines
-* [x] Jedes Spiel soll initial mit drei Leben starten
-* [x] Wenn alle Leben verbraucht wurden, soll das Spiel „Game Over“ melden
-* [x] Sobald ein Spielelement aufgesammelt wird, erscheint der Score dieses Elements für 4 Sekunden
-## Spielmusik
-* [x] Wenn das Spiel starten, soll es eine 3,5 Sekunden Startphase geben.
+* [x] Each path should be equipped with items that can be collected.
+* [x] By collecting each item the score should increase by 10 points
+#### Power pills
+* [x] There should be 4 force pills statically distributed in the game
+* [x] Collecting a power pill should increase the score by 50 points
+* [x] As soon as a power pill is collected, the ghosts should turn blue for 10 seconds
+* [x] During this time PacMan should be able to catch the ghosts.
+* [x] With a captured ghost the score should increase --> with the first one by 200, with the second one by 400 etc.
+* [x] Once a ghost is caught, it is supposed to go back to prison.
+* [x] When the spirit is sent to prison, it shall become two eyes.
+* [x] After a ghost is sent to prison, it should come back from prison as a normal ghost.
+* [x] For the last three seconds, the spirit should always flicker white to signal the PacMan that the hunting phase is soon over.
+#### Fruits
+* [x] Fruit should be displayed twice in the game.
+* [x] These should always be placed statically directly under the prison.
+* [x] Fruits should be visible for 10 seconds.
+* [x] When you have collected a fruit the score should increase.
+    * [x] 100 points in 1st level (cherry),
+    * [x] 300 points in the 2nd (strawberry),
+    * [x] 500 points in 3rd and 4th (orange),
+    * [x] 700 points in 5 and 6 (apple),
+    * [x] 1000 in 7th and 8th (grapes),
+    * [x] 2000 in the 9th and 10th (Galaxian spaceship),
+    * [x] 3000 in the 11th and 12th (bell),
+    * [x] always 5000 points from the 13th level (key)
+## New Level
+* [x] After all points have been collected, the level should be considered completed
+* [x] The ghosts should be set back to the start position
+* [x] The items should be redistributed in the game.
+* [x] The power pills should reappear in their places.
+* [x] In the new level, other fruits should now be displayed.
+## General
+* [x] Every game should start with three lives
+* [x] When all lives are consumed, the game should report "Game Over
+* [x] As soon as a game element is collected, the score of this element is displayed for 4 seconds
+## Game music
+* [x] When the game starts, there should be a 3.5 second start phase.
